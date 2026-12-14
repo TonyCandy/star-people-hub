@@ -1,1 +1,159 @@
-{"version":1,"updatedAt":"2026-12-14T05:32:29.000Z","stars":[{"id":"jay-chou","name":"周杰伦"}]}
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T08:00:00.000Z",
+  "stars": [
+    {
+      "id": "jay-chou",
+      "name": "周杰伦",
+      "englishName": "Jay Chou",
+      "birthday": "1979-01-18",
+      "birthplace": "台湾新北",
+      "nationality": "中国台湾",
+      "occupations": ["歌手", "音乐制作人", "演员", "导演"],
+      "avatar": "",
+      "color": "lime",
+      "bio": "华语流行乐男歌手、音乐人、演员与导演。其创作融合流行、古典、嘻哈与中国风等多种元素。",
+      "works": [
+        {"year": "2000", "type": "专辑", "title": "Jay"},
+        {"year": "2003", "type": "专辑", "title": "叶惠美"},
+        {"year": "2007", "type": "电影", "title": "不能说的秘密"},
+        {"year": "2022", "type": "专辑", "title": "最伟大的作品"}
+      ],
+      "platforms": [
+        {"type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/jaychou/", "handle": "@jaychou"}
+      ],
+      "tags": ["创作歌手", "青春记忆"],
+      "note": "从《叶惠美》开始收藏。除了旋律，也留意每张专辑里的视觉设计与编曲细节。",
+      "favorite": true,
+      "wikidataId": "Q705088",
+      "sources": [
+        {"type": "wikipedia", "title": "中文维基百科", "url": "https://zh.wikipedia.org/wiki/周杰伦", "retrievedAt": "2026-12-14"},
+        {"type": "wikidata", "title": "Wikidata", "url": "https://www.wikidata.org/wiki/Q705088", "retrievedAt": "2026-12-14"}
+      ],
+      "addedAt": "2026-11-02T08:00:00.000Z",
+      "updatedAt": "2026-12-12T08:00:00.000Z"
+    },
+    {
+      "id": "taylor-swift",
+      "name": "Taylor Swift",
+      "englishName": "Taylor Alison Swift / 泰勒·斯威夫特",
+      "birthday": "1989-12-13",
+      "birthplace": "宾夕法尼亚州西雷丁，美国",
+      "nationality": "美国",
+      "occupations": ["歌手", "词曲作者", "导演"],
+      "avatar": "",
+      "color": "lavender",
+      "bio": "美国创作歌手与音乐制作人。以叙事性歌词和不断变化的音乐风格著称，也参与音乐录影带与电影导演工作。",
+      "works": [
+        {"year": "2012", "type": "专辑", "title": "Red"},
+        {"year": "2020", "type": "专辑", "title": "folklore"},
+        {"year": "2022", "type": "专辑", "title": "Midnights"},
+        {"year": "2024", "type": "专辑", "title": "The Tortured Poets Department"}
+      ],
+      "platforms": [
+        {"type": "website", "label": "官方网站", "url": "https://www.taylorswift.com/", "handle": "taylorswift.com"},
+        {"type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/taylorswift/", "handle": "@taylorswift"},
+        {"type": "x", "label": "X", "url": "https://x.com/taylorswift13", "handle": "@taylorswift13"},
+        {"type": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@TaylorSwift", "handle": "Taylor Swift"}
+      ],
+      "tags": ["词曲创作", "现场演出"],
+      "note": "关注不同阶段的创作视角与视觉风格。重录专辑也是理解作品所有权的一扇窗。",
+      "favorite": true,
+      "wikidataId": "Q24266",
+      "sources": [
+        {"type": "wikipedia", "title": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Taylor_Swift", "retrievedAt": "2026-12-14"},
+        {"type": "wikidata", "title": "Wikidata", "url": "https://www.wikidata.org/wiki/Q24266", "retrievedAt": "2026-12-14"}
+      ],
+      "addedAt": "2026-10-18T08:00:00.000Z",
+      "updatedAt": "2026-12-10T08:00:00.000Z"
+    },
+    {
+      "id": "michelle-yeoh",
+      "name": "杨紫琼",
+      "englishName": "Michelle Yeoh",
+      "birthday": "1962-08-06",
+      "birthplace": "怡保，马来西亚",
+      "nationality": "马来西亚",
+      "occupations": ["演员", "制片人"],
+      "avatar": "",
+      "color": "coral",
+      "bio": "马来西亚演员与制片人，以动作电影及多元类型的表演作品为观众熟知，在亚洲与国际电影中均有代表角色。",
+      "works": [
+        {"year": "1997", "type": "电影", "title": "007之明日帝国"},
+        {"year": "2000", "type": "电影", "title": "卧虎藏龙"},
+        {"year": "2018", "type": "电影", "title": "摘金奇缘"},
+        {"year": "2022", "type": "电影", "title": "瞬息全宇宙"}
+      ],
+      "platforms": [
+        {"type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/michelleyeoh_official/", "handle": "@michelleyeoh_official"}
+      ],
+      "tags": ["电影", "动作片"],
+      "note": "从动作戏到瞬息全宇宙，持续拓宽角色的边界。值得按时间线重看作品。",
+      "favorite": false,
+      "wikidataId": "Q231750",
+      "sources": [
+        {"type": "wikipedia", "title": "中文维基百科", "url": "https://zh.wikipedia.org/wiki/杨紫琼", "retrievedAt": "2026-12-14"},
+        {"type": "wikidata", "title": "Wikidata", "url": "https://www.wikidata.org/wiki/Q231750", "retrievedAt": "2026-12-14"}
+      ],
+      "addedAt": "2026-09-20T08:00:00.000Z",
+      "updatedAt": "2026-11-26T08:00:00.000Z"
+    },
+    {
+      "id": "hirokazu-koreeda",
+      "name": "是枝裕和",
+      "englishName": "Hirokazu Kore-eda",
+      "birthday": "1962-06-06",
+      "birthplace": "东京，日本",
+      "nationality": "日本",
+      "occupations": ["导演", "编剧", "制片人"],
+      "avatar": "",
+      "color": "sky",
+      "bio": "日本电影导演、编剧与制片人。作品常以细腻的日常观察描绘家庭关系、记忆与社会议题。",
+      "works": [
+        {"year": "2004", "type": "电影", "title": "无人知晓"},
+        {"year": "2008", "type": "电影", "title": "步履不停"},
+        {"year": "2018", "type": "电影", "title": "小偷家族"},
+        {"year": "2023", "type": "电影", "title": "怪物"}
+      ],
+      "platforms": [],
+      "tags": ["作者电影", "家庭叙事"],
+      "note": "适合按家庭叙事主题做作品回顾，也留意纪录片经历对剧情片创作的影响。",
+      "favorite": false,
+      "wikidataId": "Q313716",
+      "sources": [
+        {"type": "wikipedia", "title": "中文维基百科", "url": "https://zh.wikipedia.org/wiki/是枝裕和", "retrievedAt": "2026-12-14"},
+        {"type": "wikidata", "title": "Wikidata", "url": "https://www.wikidata.org/wiki/Q313716", "retrievedAt": "2026-12-14"}
+      ],
+      "addedAt": "2026-08-11T08:00:00.000Z",
+      "updatedAt": "2026-11-19T08:00:00.000Z"
+    },
+    {
+      "id": "sun-yingsha",
+      "name": "孙颖莎",
+      "englishName": "Sun Yingsha",
+      "birthday": "2000-11-04",
+      "birthplace": "河北石家庄，中国",
+      "nationality": "中国",
+      "occupations": ["乒乓球运动员"],
+      "avatar": "",
+      "color": "gold",
+      "bio": "中国乒乓球运动员。收藏页可继续补充主要赛事、技术特点与重要职业节点，形成个人观赛档案。",
+      "works": [
+        {"year": "2020", "type": "赛事", "title": "东京奥运会"},
+        {"year": "2023", "type": "赛事", "title": "世界乒乓球锦标赛"},
+        {"year": "2024", "type": "赛事", "title": "巴黎奥运会"}
+      ],
+      "platforms": [],
+      "tags": ["乒乓球", "赛事关注"],
+      "note": "私人观赛档案示例：后续可记录经典比赛、技术变化和重要赛事节点。",
+      "favorite": true,
+      "wikidataId": "Q16105681",
+      "sources": [
+        {"type": "wikipedia", "title": "中文维基百科", "url": "https://zh.wikipedia.org/wiki/孙颖莎", "retrievedAt": "2026-12-14"},
+        {"type": "wikidata", "title": "Wikidata", "url": "https://www.wikidata.org/wiki/Q16105681", "retrievedAt": "2026-12-14"}
+      ],
+      "addedAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-13T08:00:00.000Z"
+    }
+  ]
+}
