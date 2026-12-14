@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="星藏是一座私人明星档案室：汇总公开百科资料，记录活跃平台、代表作品与私人收藏笔记。">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>星藏 STELLAR — 私人明星档案室</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 20h14"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L19 10.8a1.8 1.8 0 0 0 0-2.6l-.2-.2a1.8 1.8 0 0 0-2.6 0L7.7 16.5Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9m2 6a7 7 0 0 0 12 2.5l2-2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6.5 7.5-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m6-4 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="translate(-.5)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 3h6l1 4H8Zm-2 4 1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 6 4 9.4 10 10-6 .6-9.4 4-10 10-.6-6-4-9.4-10-10 6-.6 9.4-4 10-10Z"/></symbol>
+  </svg>
+
+  <div class="paper-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="星藏首页">
+      <span class="brand-mark"><svg><use href="#i-star"/></svg></span>
+      <span><strong>星藏</strong><small>STELLAR ARCHIVE</small></span>
+    </a>
+    <div class="topbar-center"><span class="status-dot"></span> 我的私人档案室 <span class="edition">VOL. 01</span></div>
+    <div class="top-actions">
+      <button class="button button-ghost data-button" id="openData" type="button"><svg><use href="#i-database"/></svg><span>数据管理</span></button>
+      <button class="button button-dark" id="addStar" type="button"><svg><use href="#i-plus"/></svg>收藏一位明星</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>PRIVATE COLLECTION</span><span>EST. 2026</span></p>
+        <h1 id="heroTitle">把喜欢的人，<br><em>收进自己的宇宙。</em></h1>
+        <p class="hero-description">不止于名字与生日。汇集公开百科里的星光，<br class="desktop-break">也留下只属于你的作品清单、关注理由与私人注脚。</p>
+        <div class="hero-actions">
+          <button class="button button-accent" id="importFromHero" type="button">从公开百科导入<svg><use href="#i-arrow"/></svg></button>
+          <button class="text-button" id="manualFromHero" type="button">或，手动建立档案 <span>↗</span></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <span class="orbit-label label-north">N 23° 07′</span><span class="orbit-label label-east">E 113° 15′</span>
+        <span class="orbit-cross cross-one">+</span><span class="orbit-cross cross-two">+</span>
+        <div class="hero-monogram"><span>STELLAR</span><strong id="heroLetter">星</strong><small>MY OWN UNIVERSE</small></div>
+        <div class="orbit-person" id="orbitPerson"><span id="orbitInitial">J</span></div>
+        <span class="orbit-caption">EVERY STAR<br>HAS A STORY</span>
+      </div>
+      <div class="hero-index" aria-hidden="true">ARCHIVE — <span id="heroIndex">001</span></div>
+    </section>
+
+    <section class="metrics" aria-label="收藏统计">
+      <div class="metric"><span class="metric-number" id="metricStars">00</span><span class="metric-label">位收藏明星<small>PEOPLE IN ORBIT</small></span></div>
+      <div class="metric"><span class="metric-number" id="metricWorks">00</span><span class="metric-label">部代表作品<small>SAVED MASTERPIECES</small></span></div>
+      <div class="metric"><span class="metric-number" id="metricPlatforms">00</span><span class="metric-label">个活跃平台<small>PLACES TO FOLLOW</small></span></div>
+      <div class="metric metric-wide"><div class="metric-wide-copy"><span class="metric-label">档案完整度<small>ARCHIVE COMPLETENESS</small></span><strong id="metricCompleteness">0%</strong></div><div class="progress-track"><span id="completenessBar"></span></div></div>
+    </section>
+
+    <section class="library" aria-labelledby="libraryTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">MY CONSTELLATION</p><h2 id="libraryTitle">我的收藏<span id="collectionCount">00</span></h2></div>
+        <p>每一份档案，都有公开的来处，<br>也有私人珍藏的理由。</p>
+      </div>
+      <div class="library-tabs" id="libraryTabs" role="tablist" aria-label="收藏视图">
+        <button class="library-tab active" data-library-tab="stars" role="tab" type="button">收藏<span id="tabCountStars">00</span></button>
+        <button class="library-tab" data-library-tab="platforms" role="tab" type="button">活跃平台<span id="tabCountPlatforms">0</span></button>
+        <button class="library-tab" data-library-tab="works" role="tab" type="button">作品集<span id="tabCountWorks">0</span></button>
+      </div>
+      <div id="starsPane">
+        <div class="filter-bar" id="filterBar" role="group" aria-label="搜索与筛选">
+          <div class="filter-head">
+            <label class="search-box"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="搜索名字、作品或标签" autocomplete="off"><kbd>⌘ K</kbd></label>
+            <div class="filter-head-tools">
+              <label class="sort-box"><span class="sr-only">排序方式</span><select id="sortSelect"><option value="updated">最近更新</option><option value="added">最近收藏</option><option value="name">按名字</option><option value="birthday">按生日</option></select></label>
+              <div class="view-toggle" role="group" aria-label="布局"><button class="active" data-view="grid" type="button" aria-label="网格视图"><svg><use href="#i-grid"/></svg></button><button data-view="list" type="button" aria-label="列表视图"><svg><use href="#i-list"/></svg></button></div>
+            </div>
+          </div>
+          <div id="filterGroups"></div>
+        </div>
+        <div class="active-query" id="activeQuery" hidden></div>
+        <div class="star-grid" id="starGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-orbit"><svg><use href="#i-star"/></svg></span>
+          <h3>这片宇宙还没有对应的星光</h3><p>换个筛选条件，或建立一份新的明星档案。</p>
+          <button class="button button-dark" id="emptyAdd" type="button"><svg><use href="#i-plus"/></svg>添加档案</button>
+        </div>
+      </div>
+      <div class="collection-pane" id="platformPane" hidden></div>
+      <div class="collection-pane" id="worksPane" hidden></div>
+    </section>
+
+    <section class="manifesto" aria-label="档案特色">
+      <div class="manifesto-title"><p class="eyebrow">A LIVING ARCHIVE</p><h2>资料会更新，<br>喜欢有迹可循。</h2><svg><use href="#i-spark"/></svg></div>
+      <article><span>01 / COLLECT</span><h3>公开资料，有据可循</h3><p>从 Wikidata 与 Wikipedia 拉取生日、职业、简介和社交账号，每个字段都保留原始来源。</p></article>
+      <article><span>02 / CURATE</span><h3>私人标注，不被覆盖</h3><p>维护代表作品、活跃平台与收藏笔记。同步公开资料时，你的私人内容依然保留。</p></article>
+      <article><span>03 / OWN</span><h3>一份文件，随时带走</h3><p>所有档案都能导出为清晰的 JSON 文件，也可直接编辑、重新导入，收藏不被平台锁住。</p></article>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark"><svg><use href="#i-star"/></svg></span><span><strong>星藏</strong><small>STELLAR ARCHIVE</small></span></a><p>为每一份认真喜欢，留一个位置。</p><span>PUBLIC DATA · PRIVATE NOTES · YOUR FILE</span></footer>
+
+  <dialog class="drawer" id="detailDialog" aria-label="明星档案详情"><div id="detailContent"></div></dialog>
+
+  <dialog class="modal import-modal" id="importDialog" aria-labelledby="importTitle">
+    <div class="modal-header"><div><p class="eyebrow">PUBLIC KNOWLEDGE</p><h2 id="importTitle">从公开百科发现一颗星</h2></div><button class="icon-button close-dialog" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="source-note"><span class="source-logo">W</span><p><strong>Wikidata + Wikipedia</strong><br>搜索公开人物条目，自动整理基础资料与公开账号。</p><span class="live-pill">LIVE</span></div>
+    <form class="import-search" id="importSearchForm"><label><svg><use href="#i-search"/></svg><input id="importQuery" placeholder="输入明星姓名，如：Taylor Swift" required autocomplete="off"></label><button class="button button-accent" type="submit">搜索公开资料</button></form>
+    <div class="import-results" id="importResults"><div class="import-welcome"><span>✦</span><h3>先找到正确的公开条目</h3><p>支持中英文姓名搜索。选择条目后会生成资料预览，<br>确认无误再加入你的收藏。</p><div><span>生日与出生地</span><span>人物简介</span><span>公开社交账号</span></div></div></div>
+    <div class="modal-footer import-footer"><p>公开资料可能存在偏差，请在导入后校对。</p><button class="text-button" id="switchToManual" type="button">没有找到？手动建档 ↗</button></div>
+  </dialog>
+
+  <dialog class="modal edit-modal" id="editDialog" aria-labelledby="editTitle">
+    <form id="editForm">
+      <div class="modal-header"><div><p class="eyebrow" id="editEyebrow">NEW ARCHIVE</p><h2 id="editTitle">建立明星档案</h2></div><button class="icon-button close-dialog" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+      <input type="hidden" id="editId">
+      <div class="form-section"><h3><span>01</span>基本资料</h3><div class="form-grid">
+        <label class="field"><span>姓名 <b>*</b></span><input id="fieldName" required maxlength="100" placeholder="中文或常用姓名"></label>
+        <label class="field"><span>外文名 / 别名</span><input id="fieldEnglishName" maxlength="150" placeholder="用 / 分隔多个别名"></label>
+        <label class="field"><span>出生日期</span><input id="fieldBirthday" type="date"></label>
+        <label class="field"><span>出生地</span><input id="fieldBirthplace" maxlength="150" placeholder="城市，国家 / 地区"></label>
+        <label class="field"><span>国籍 / 地区</span><input id="fieldNationality" maxlength="100" placeholder="如：中国"></label>
+        <label class="field"><span>职业</span><input id="fieldOccupations" maxlength="200" placeholder="歌手、演员（用逗号分隔）"></label>
+        <label class="field field-full"><span>头像图片 URL</span><input id="fieldAvatar" type="url" placeholder="https://…（留空则使用文字头像）"></label>
+        <label class="field field-full"><span>人物简介</span><textarea id="fieldBio" rows="4" maxlength="1200" placeholder="简要记录人物经历与公众身份"></textarea></label>
+      </div></div>
+      <div class="form-section"><h3><span>02</span>活跃平台</h3><p class="field-help">只填写公开主页。没有账号的平台可留空。</p><div class="platform-fields" id="platformFields"></div></div>
+      <div class="form-section"><div class="work-editor-heading"><h3><span>03</span>代表作品与链接</h3><div><button class="text-button" id="toggleBulkWorks" type="button">批量粘贴</button><button class="button button-ghost button-small" id="addWorkRow" type="button"><svg><use href="#i-plus"/></svg>添加作品</button></div></div><p class="field-help">每行一部作品，链接可指向豆瓣、IMDb、视频或官方页面。</p><div class="work-editor-rows" id="workRows"></div><div class="bulk-work-panel" id="bulkWorkPanel" hidden><label class="field"><span>批量粘贴作品</span><textarea id="bulkWorksInput" rows="6" placeholder="2022 | 电影 | 作品名 | https://example.com/work&#10;2020 | 专辑 | 作品名"></textarea><small>每行一部：年份 | 类型 | 作品名 | 链接。链接和年份均可留空。</small></label><div><button class="text-button" id="cancelBulkWorks" type="button">取消</button><button class="button button-dark button-small" id="appendBulkWorks" type="button">解析并追加</button></div></div></div>
+      <div class="form-section"><h3><span>04</span>我的私人收藏</h3><div class="form-grid">
+        <label class="field field-full"><span>收藏标签</span><input id="fieldTags" placeholder="长期关注、现场必看（用逗号分隔）"></label>
+        <label class="field field-full"><span>私人笔记</span><textarea id="fieldNote" rows="4" maxlength="1500" placeholder="为什么收藏？从哪部作品开始喜欢？"></textarea></label>
+        <label class="favorite-check"><input id="fieldFavorite" type="checkbox"><span><svg><use href="#i-star"/></svg>设为特别关注</span></label>
+      </div></div>
+      <div class="form-actions"><button class="button button-ghost close-dialog" type="button">取消</button><button class="button button-dark" type="submit"><svg><use href="#i-check"/></svg>保存档案</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal search-modal" id="searchDialog" aria-labelledby="searchCenterTitle">
+    <div class="modal-header"><div><p class="eyebrow">LINK THIS WORK</p><h2 id="searchCenterTitle">为作品搜索并回填链接</h2></div><button class="icon-button close-dialog" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div id="searchModalMount"></div>
+  </dialog>
+
+  <dialog class="modal data-modal" id="dataDialog" aria-labelledby="dataTitle">
+    <div class="modal-header"><div><p class="eyebrow">YOUR DATA, YOURS ALWAYS</p><h2 id="dataTitle">档案数据管理</h2></div><button class="icon-button close-dialog" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="data-banner"><svg><use href="#i-database"/></svg><div><strong>浏览器本地保存 + JSON 文件备份</strong><p>修改会自动保存在当前浏览器。请定期导出 JSON，以便换设备或长期保存。</p></div><span id="dataSize">0 KB</span></div>
+    <div class="data-actions"><button class="button button-dark" id="exportData" type="button"><svg><use href="#i-download"/></svg>导出 JSON</button><label class="button button-ghost file-button"><svg><use href="#i-upload"/></svg>导入 JSON<input id="importFile" type="file" accept="application/json,.json"></label><button class="text-button" id="copyData" type="button">复制全部数据</button></div>
+    <div class="json-heading"><div><h3>直接维护数据文件</h3><p>高级模式：可修改下方 JSON，保存前会校验格式。</p></div><button class="text-button" id="formatJson" type="button">格式化 ↓</button></div>
+    <textarea class="json-editor" id="jsonEditor" spellcheck="false" aria-label="JSON 档案数据"></textarea>
+    <div class="data-bottom"><p><span class="status-dot"></span><span id="dataSummary">0 份档案</span> · 文件格式版本 1</p><div><button class="text-button danger-text" id="resetData" type="button">恢复示例</button><button class="button button-accent" id="saveJson" type="button">保存 JSON 修改</button></div></div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
